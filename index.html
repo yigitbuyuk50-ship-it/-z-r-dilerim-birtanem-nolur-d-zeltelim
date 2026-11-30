@@ -2,161 +2,308 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Benim Her Şeyim ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#260d20">
+<title>180 Günlük Hikâyemiz ❤️</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing:border-box; }
 
 body {
-  margin: 0;
-  min-height: 100vh;
-  background: linear-gradient(145deg, #240817, #641d3c, #a33d60);
-  color: white;
-  font-family: Georgia, serif;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow-x: hidden;
-  padding: 25px 15px;
+  margin:0;
+  min-height:100vh;
+  background:linear-gradient(150deg,#170b1b,#4b1735,#210d29);
+  color:#fff0f5;
+  font-family:Georgia,serif;
+  text-align:center;
+  overflow-x:hidden;
 }
 
-.card {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  max-width: 430px;
-  padding: 35px 25px;
-  text-align: center;
-  border: 1px solid #ffffff45;
-  border-radius: 25px;
-  background: #ffffff16;
-  backdrop-filter: blur(12px);
-  box-shadow: 0 10px 40px #0005;
-}
-
-.heart {
-  font-size: 55px;
-  animation: beat 1.2s infinite;
+main {
+  width:min(100% - 30px,480px);
+  margin:auto;
+  padding:45px 0 35px;
+  position:relative;
+  z-index:2;
 }
 
 h1 {
-  font-size: 27px;
-  color: #ffd5e5;
-  margin-bottom: 25px;
+  color:#ffb8d4;
+  font-size:36px;
+  margin:15px 0;
 }
 
-.message {
-  font-size: 17px;
-  line-height: 1.9;
-  color: #fff0f5;
+h2 { color:#ffc5dc; }
+
+p { line-height:1.8; }
+
+.sub {
+  color:#dcb9ca;
+  font-size:14px;
+  letter-spacing:2px;
 }
 
-button {
-  margin-top: 25px;
-  padding: 13px 25px;
-  border: none;
-  border-radius: 30px;
-  background: #ffd5e5;
-  color: #641d3c;
-  font-size: 16px;
-  cursor: pointer;
-}
-
-#surprise {
-  display: none;
-  margin-top: 20px;
-  color: #ffd5e5;
-  font-size: 19px;
-  line-height: 1.7;
-}
-
-.floating {
-  position: fixed;
-  bottom: -30px;
-  color: #ffc4d9;
-  animation: float 7s linear infinite;
-  opacity: 0.7;
-  pointer-events: none;
+.heart {
+  font-size:75px;
+  margin:25px;
+  animation:beat 1.2s infinite;
 }
 
 @keyframes beat {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.2); }
+  50% { transform:scale(1.18); }
+}
+
+.card {
+  padding:25px 18px;
+  margin:22px 0;
+  border:1px solid #ffffff30;
+  border-radius:23px;
+  background:#ffffff0d;
+  box-shadow:0 10px 35px #0003;
+  backdrop-filter:blur(8px);
+}
+
+.number {
+  font-size:34px;
+  color:#ffb8d4;
+  font-weight:bold;
+  margin:15px 0;
+}
+
+.small {
+  color:#d9b9c9;
+  font-size:13px;
+}
+
+button {
+  border:0;
+  border-radius:30px;
+  padding:14px 25px;
+  background:linear-gradient(120deg,#ff91bd,#d94b83);
+  color:white;
+  font-size:16px;
+  font-family:inherit;
+  cursor:pointer;
+  margin:10px;
+}
+
+button:active { transform:scale(.96); }
+
+#letter {
+  display:none;
+  text-align:left;
+  line-height:2;
+  padding-top:20px;
+  color:#ffe1ed;
+  animation:fade 1s ease;
+}
+
+@keyframes fade {
+  from { opacity:0; transform:translateY(15px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+#special {
+  display:none;
+  color:#ffb8d4;
+  font-size:23px;
+  line-height:1.6;
+}
+
+.floating {
+  position:fixed;
+  bottom:-40px;
+  pointer-events:none;
+  animation:float 8s linear forwards;
+  z-index:1;
 }
 
 @keyframes float {
-  0% {
-    transform: translateY(0) rotate(0deg);
-    opacity: 0;
+  to {
+    transform:translateY(-110vh) rotate(360deg);
+    opacity:0;
   }
-  20% { opacity: 0.8; }
-  100% {
-    transform: translateY(-110vh) rotate(360deg);
-    opacity: 0;
-  }
+}
+
+footer {
+  margin-top:45px;
+  color:#d8aabe;
+  font-size:13px;
 }
 </style>
 </head>
 
 <body>
 
-<div class="card">
-  <div class="heart">❤️</div>
+<main>
 
-  <h1>Benim Her Şeyim Meleğim</h1>
+  <p class="sub">05.06.2026 — BİZİM HİKÂYEMİZ</p>
 
-  <div class="message">
-    Seni her şeyden çok seviyorum
+  <h1>İyi ki sen. ❤️</h1>
 
-    <br><br>
+  <p>Bu sayfa dünyadaki en özel insana...</p>
 
-    Olan hicbirseyin birbirimize olan sevgimizin
-    önüne geçmesine izin vermeyelim nolur
+  <div class="heart">💗</div>
 
-    <br><br>
+  <section class="card">
+    <h2>Bizim başlangıcımız</h2>
+    <div class="number">05.06.2026</div>
+    <p class="small">Her şeyin başladığı o güzel gün.</p>
+  </section>
 
-    Özür dilerim yaptığım her şey için
-    Söz veriyorum istersek her şeyi
-    düzeltebiliriz Bunun için elimden
-    gelenin fazlasını yapacağım
+  <section class="card">
+    <h2>Birlikte kaç gündür?</h2>
+    <div class="number" id="days">Hesaplanıyor...</div>
+    <p class="small">Birlikte biriktirdiğimiz günler ❤️</p>
+  </section>
 
-    <br><br>
+  <section class="card" id="specialCard">
+    <div id="special">
+      180 gündür sen,<br>
+      180 gündür biz.<br>
+      Ve daha yeni başlıyoruz... ❤️
+    </div>
+    <div id="specialWaiting">
+      <h2>Özel günümüze...</h2>
+      <div class="number" id="specialCountdown"></div>
+      <p class="small">180. günümüz için geri sayım 💞</p>
+    </div>
+  </section>
 
-    Sen benim her seyimsin güzelim
-    ❤️asa❤️yeat❤️
-  </div>
+  <section class="card">
+    <h2>6. ayımıza...</h2>
+    <div class="number" id="anniversaryCountdown"></div>
+    <p class="small">5 Aralık 2026 — 6. ayımız 💗</p>
+  </section>
 
-  <button onclick="showSurprise()">
-    iyiki varsın birtanem benim -bunatıkla-❤️
-  </button>
+  <section class="card">
+    <h2>Sana bir mektubum var...</h2>
+    <p class="small">Bunu açmadan gitme. 💌</p>
 
-  <div id="surprise">
-   GÜZELİM BENİM SENİ COK SEVİYORUM YAVRUM HER ZERRENE ÖLÜRÜM ❤️
-  </div>
-</div>
+    <button onclick="openLetter()">Mektubu aç ❤️</button>
+
+    <div id="letter">
+      Benim her şeyim, meleğim...
+
+      <br><br>
+
+      Bugün bizim hikâyemizin 180. günü.
+      Dile kolay, tam 180 gün...
+
+      <br><br>
+
+      Bu süre boyunca birlikte güldük,
+      eğlendik, gezdik, bazen tartıştık
+      ama her şeyden önemlisi birbirimizi
+      tanımaya devam ettik.
+
+      <br><br>
+
+      Seninle daha çok anı biriktirmek,
+      daha çok gülmek, daha çok sarılmak
+      ve gelecekte birlikte anlatacağımız
+      hikâyeler oluşturmak istiyorum.
+
+      <br><br>
+
+      Her şeyin mükemmel olmasına gerek yok.
+      Ben seninle gerçek olanı yaşamak istiyorum.
+      İyi günlerimizde de zor günlerimizde de
+      birbirimizi anlamayı ve birlikte büyümeyi
+      istiyorum.
+
+      <br><br>
+
+      İyi ki 5 Haziran 2026'da hayatıma girdin.
+      İyi ki benimlesin.
+
+      <br><br>
+
+      Seni çok seviyorum. ❤️
+
+      <br><br>
+
+      <div style="text-align:center;font-size:24px">
+        180 gün geçti...<br>
+        Daha yazılacak çok hikâyemiz var. 💗
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Sadece ikimize ait. ❤️<br>
+    05.06.2026
+  </footer>
+
+</main>
 
 <script>
-function showSurprise() {
-  document.getElementById("surprise").style.display = "block";
+const start = new Date(2026, 5, 5);
+const day180 = new Date(2026, 11, 1);
+const anniversary = new Date(2026, 11, 5);
+
+function midnight(date) {
+  return new Date(
+    date.getFullYear(),
+    date.getMonth(),
+    date.getDate()
+  );
+}
+
+function countdown(target) {
+  const today = midnight(new Date());
+  const difference = midnight(target) - today;
+  return Math.max(0, Math.ceil(difference / 86400000));
+}
+
+function update() {
+  const today = midnight(new Date());
+
+  const passed = Math.floor(
+    (today - midnight(start)) / 86400000
+  ) + 1;
+
+  document.getElementById("days").textContent =
+    Math.max(0, passed) + " gün ❤️";
+
+  if (today >= day180) {
+    document.getElementById("special").style.display = "block";
+    document.getElementById("specialWaiting").style.display = "none";
+  } else {
+    document.getElementById("specialCountdown").textContent =
+      countdown(day180) + " gün";
+  }
+
+  if (today >= anniversary) {
+    document.getElementById("anniversaryCountdown").textContent =
+      "İyi ki 6. ayımız! ❤️";
+  } else {
+    document.getElementById("anniversaryCountdown").textContent =
+      countdown(anniversary) + " gün";
+  }
+}
+
+function openLetter() {
+  const letter = document.getElementById("letter");
+  letter.style.display =
+    letter.style.display === "block" ? "none" : "block";
 }
 
 function createHeart() {
   const heart = document.createElement("div");
   heart.className = "floating";
-  heart.innerHTML = "♥";
+  heart.textContent = ["❤️","💗","💕","💖","🌸"][
+    Math.floor(Math.random() * 5)
+  ];
   heart.style.left = Math.random() * 100 + "vw";
-  heart.style.fontSize = (15 + Math.random() * 25) + "px";
-  heart.style.animationDuration = (5 + Math.random() * 5) + "s";
-
+  heart.style.fontSize = (15 + Math.random() * 20) + "px";
   document.body.appendChild(heart);
-
-  setTimeout(() => heart.remove(), 10000);
+  setTimeout(() => heart.remove(), 8000);
 }
 
-setInterval(createHeart, 500);
+update();
+setInterval(update, 60000);
+setInterval(createHeart, 650);
 </script>
 
 </body>
