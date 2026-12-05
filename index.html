@@ -3,307 +3,421 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#260d20">
-<title>180 Günlük Hikayemiz ❤️</title>
+<title>Bizim Lilyumumuz ❤️</title>
 
 <style>
-* { box-sizing:border-box; }
+* { box-sizing: border-box; }
 
 body {
-  margin:0;
-  min-height:100vh;
-  background:linear-gradient(150deg,#170b1b,#4b1735,#210d29);
-  color:#fff0f5;
-  font-family:Georgia,serif;
-  text-align:center;
-  overflow-x:hidden;
+  margin: 0;
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 45%, #351529 0%, #170d1b 55%, #09080e 100%);
+  color: #ffe6f0;
+  font-family: Georgia, serif;
 }
 
-main {
-  width:min(100% - 30px,480px);
-  margin:auto;
-  padding:45px 0 35px;
-  position:relative;
-  z-index:2;
+#scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.content {
+  position: fixed;
+  top: 7%;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  pointer-events: none;
+  z-index: 2;
+  padding: 0 15px;
 }
 
 h1 {
-  color:#ffb8d4;
-  font-size:36px;
-  margin:15px 0;
+  color: #ffc0d9;
+  font-size: clamp(27px, 7vw, 42px);
+  font-weight: normal;
+  text-shadow: 0 0 25px #ff75b0;
+  margin: 0 0 10px;
 }
 
-h2 { color:#ffc5dc; }
-
-p { line-height:1.8; }
-
-.sub {
-  color:#dcb9ca;
-  font-size:14px;
-  letter-spacing:2px;
+.subtitle {
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: #dba9c2;
 }
 
-.heart {
-  font-size:75px;
-  margin:25px;
-  animation:beat 1.2s infinite;
+.bottom {
+  position: fixed;
+  bottom: 7%;
+  width: 100%;
+  text-align: center;
+  z-index: 2;
+  pointer-events: none;
 }
 
-@keyframes beat {
-  50% { transform:scale(1.18); }
+.bottom p {
+  color: #f5c4d9;
+  font-size: 17px;
+  text-shadow: 0 0 15px #ff70ac;
 }
 
-.card {
-  padding:25px 18px;
-  margin:22px 0;
-  border:1px solid #ffffff30;
-  border-radius:23px;
-  background:#ffffff0d;
-  box-shadow:0 10px 35px #0003;
-  backdrop-filter:blur(8px);
+.bottom small {
+  color: #b998aa;
 }
 
-.number {
-  font-size:34px;
-  color:#ffb8d4;
-  font-weight:bold;
-  margin:15px 0;
-}
-
-.small {
-  color:#d9b9c9;
-  font-size:13px;
-}
-
-button {
-  border:0;
-  border-radius:30px;
-  padding:14px 25px;
-  background:linear-gradient(120deg,#ff91bd,#d94b83);
-  color:white;
-  font-size:16px;
-  font-family:inherit;
-  cursor:pointer;
-  margin:10px;
-}
-
-button:active { transform:scale(.96); }
-
-#letter {
-  display:none;
-  text-align:left;
-  line-height:2;
-  padding-top:20px;
-  color:#ffe1ed;
-  animation:fade 1s ease;
-}
-
-@keyframes fade {
-  from { opacity:0; transform:translateY(15px); }
-  to { opacity:1; transform:translateY(0); }
-}
-
-#special {
-  display:none;
-  color:#ffb8d4;
-  font-size:23px;
-  line-height:1.6;
-}
-
-.floating {
-  position:fixed;
-  bottom:-40px;
-  pointer-events:none;
-  animation:float 8s linear forwards;
-  z-index:1;
-}
-
-@keyframes float {
-  to {
-    transform:translateY(-110vh) rotate(360deg);
-    opacity:0;
-  }
-}
-
-footer {
-  margin-top:45px;
-  color:#d8aabe;
-  font-size:13px;
-}
 </style>
 </head>
 
 <body>
 
-<main>
+<canvas id="scene"></canvas>
 
-  <p class="sub">05.06.2026 — BİZİM HİKAYEMİZ</p>
+<div class="content">
+  <p class="subtitle">05.06.2026</p>
+  <h1>Bizim asla ölmeyecek cicegimiz ❤️</h1>
+  <p class="subtitle">İLİŞKİMİZİN DAHA UZUN VE GÜÇLÜ OLMASINA❤️</p>
+</div>
 
-  <h1>İyiki varsın birtanem ❤️</h1>
+<div class="bottom">
+  <p>Hiçbir çiçek senin kadar güzel olamaz... 🌸</p>
+  <small>İyiki varsın meleğim</small>
+</div>
 
-  <p> Her seyime...</p>
+<script type="module">
+import * as THREE from
+'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
-  <div class="heart">💗</div>
+const canvas = document.querySelector('#scene');
 
-  <section class="card">
-    <h2>Bizim baslangıcımız </h2>
-    <div class="number">05.06.2026</div>
-    <p class="small"> Her şeyin ömrümüz bıyunca birleştiği gün</p>
-  </section>
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#110b16');
 
-  <section class="card">
-    <h2>Birlikte kaç gündür?</h2>
-    <div class="number" id="days">Hesaplanıyor...</div>
-    <p class="small">Birlikte biriktirdiğimiz günler ❤️</p>
-  </section>
+const camera = new THREE.PerspectiveCamera(
+  38, window.innerWidth / window.innerHeight, 0.1, 100
+);
 
-  <section class="card" id="specialCard">
-    <div id="special">
-      180 gündür sen<br>
-      180 gündür biz<br>
-      Ve Sonsuza dek... ❤️
-    </div>
-    <div id="specialWaiting">
-      <h2>Özel günümüze...</h2>
-      <div class="number" id="specialCountdown"></div>
-      <p class="small">180. günümüz için geri sayım 💞</p>
-    </div>
-  </section>
+camera.position.set(0, 2.6, 8.5);
+camera.lookAt(0, 1.8, 0);
 
-  <section class="card">
-    <h2>6. ayımıza...</h2>
-    <div class="number" id="anniversaryCountdown"></div>
-    <p class="small">5 Aralık 2026 — 6. ayımız 💗</p>
-  </section>
+const renderer = new THREE.WebGLRenderer({
+  canvas,
+  antialias: true,
+  alpha: true
+});
 
-  <section class="card">
-    <h2>Hmmm oku bklm bunu ...</h2>
-    <p class="small">👉Bunu👈 💌</p>
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
 
-    <button onclick="openLetter()">Mektubu aç ❤️</button>
+scene.add(new THREE.AmbientLight('#ffffff', 1.4));
 
-    <div id="letter">
-      Benim her şeyim meleğim
+const pinkLight = new THREE.PointLight('#ff80bd', 85);
+pinkLight.position.set(-3, 4, 4);
+scene.add(pinkLight);
 
-      <br><br>
+const whiteLight = new THREE.PointLight('#ffffff', 55);
+whiteLight.position.set(3, 3, 2);
+scene.add(whiteLight);
 
-      Birlikte olmamızın bugün 180.günü
+const plant = new THREE.Group();
+scene.add(plant);
 
-      <br><br>
+const pink = new THREE.MeshStandardMaterial({
+  color: '#ed75ad',
+  roughness: 0.48,
+  metalness: 0.02,
+  side: THREE.DoubleSide
+});
 
-      Bu süre boyunca birlikte güldük
-      eğlendik gezdik bazen tartıstık 
-      ama her ne olursa olsun ikimizde 
-      birbirimize güvenip cabaladık
+const lightPink = new THREE.MeshStandardMaterial({
+  color: '#ffb5d2',
+  roughness: 0.5,
+  side: THREE.DoubleSide
+});
 
+const green = new THREE.MeshStandardMaterial({
+  color: '#397d49',
+  roughness: 0.65,
+  side: THREE.DoubleSide
+});
 
-      <br><br>
+const darkGreen = new THREE.MeshStandardMaterial({
+  color: '#205336',
+  roughness: 0.7
+});
 
-      Seninle daha çok anı biriktirmek
-      daha çok gülmek daha çok sarılmak
-      ve gelecekte birlikte yazıp anlatacagımız
-      hikayeler oluşturmak istiyorum
+const gold = new THREE.MeshStandardMaterial({
+  color: '#f5bd55',
+  roughness: 0.4
+});
 
-      <br><br>
+function tube(points, radius, material, parent) {
+  const curve = new THREE.CatmullRomCurve3(points);
+  const geometry = new THREE.TubeGeometry(curve, 32, radius, 8, false);
+  const mesh = new THREE.Mesh(geometry, material);
+  parent.add(mesh);
+  return mesh;
+}
 
-      Her şeyin mükemmel olmasına gerek yok
-      Ben seninle bizi yaşamak istiyorum
-      İyi günlerimizde de zor günlerimizde de
-      birbirimizi anlamayı ve birlikte büyümeyi
-      istiyorum
+// 3D lilyum taç yaprağı
+function petal(parent, angle, length, width, material) {
+  const vertices = [];
+  const indices = [];
+  const rows = 24;
+  const cols = 12;
 
-      <br><br>
+  for (let i = 0; i <= rows; i++) {
+    const t = i / rows;
 
-      İyiki hayatıma girdin ve girdiğin günden beri
-      hayatımı güzelleştiriyorsun
+    for (let j = 0; j <= cols; j++) {
+      const s = j / cols * 2 - 1;
 
-      <br><br>
+      const spread = Math.sin(Math.PI * t);
+      const w = s * width * spread;
 
-      Seni çok seviyorum ❤️
+      const radial = t * length;
+      const height =
+        0.04 +
+        Math.sin(Math.PI * t) * 0.22 +
+        t * t * 0.12 -
+        Math.abs(s) * 0.055;
 
-      <br><br>
+      const x = Math.cos(angle) * radial -
+                Math.sin(angle) * w;
 
-      <div style="text-align:center;font-size:24px">
-        180 gün geçti<br>
-        Daha yazılacak,biriktirilecek cok hikayemiz var 💗
-      </div>
-    </div>
-  </section>
+      const z = Math.sin(angle) * radial +
+                Math.cos(angle) * w;
 
-  <footer>
-    Hayatımda en cok heyecanlanıp sevindiğim dönüm noktam ❤️<br>
-    05.06.26
-  </footer>
+      vertices.push(x, height, z);
+    }
+  }
 
-</main>
+  for (let i = 0; i < rows; i++) {
+    for (let j = 0; j < cols; j++) {
+      const a = i * (cols + 1) + j;
+      const b = a + cols + 1;
 
-<script>
-const start = new Date(2026, 5, 5);
-const day180 = new Date(2026, 11, 1);
-const anniversary = new Date(2026, 11, 5);
+      indices.push(a, b, a + 1);
+      indices.push(b, b + 1, a + 1);
+    }
+  }
 
-function midnight(date) {
-  return new Date(
-    date.getFullYear(),
-    date.getMonth(),
-    date.getDate()
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute(
+    'position',
+    new THREE.Float32BufferAttribute(vertices, 3)
   );
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+
+  const mesh = new THREE.Mesh(geometry, material);
+  parent.add(mesh);
 }
 
-function countdown(target) {
-  const today = midnight(new Date());
-  const difference = midnight(target) - today;
-  return Math.max(0, Math.ceil(difference / 86400000));
-}
+// Yeşil yaprak
+function leaf(parent, angle, length, width) {
+  const vertices = [];
+  const indices = [];
 
-function update() {
-  const today = midnight(new Date());
+  const rows = 20;
+  const cols = 8;
 
-  const passed = Math.floor(
-    (today - midnight(start)) / 86400000
-  ) + 1;
+  for (let i = 0; i <= rows; i++) {
+    const t = i / rows;
 
-  document.getElementById("days").textContent =
-    Math.max(0, passed) + " gün ❤️";
+    for (let j = 0; j <= cols; j++) {
+      const s = j / cols * 2 - 1;
 
-  if (today >= day180) {
-    document.getElementById("special").style.display = "block";
-    document.getElementById("specialWaiting").style.display = "none";
-  } else {
-    document.getElementById("specialCountdown").textContent =
-      countdown(day180) + " gün";
+      const w = s * width * Math.sin(Math.PI * t);
+      const r = t * length;
+
+      vertices.push(
+        Math.cos(angle) * r - Math.sin(angle) * w,
+        Math.sin(Math.PI * t) * 0.12 + Math.abs(s) * 0.05,
+        Math.sin(angle) * r + Math.cos(angle) * w
+      );
+    }
   }
 
-  if (today >= anniversary) {
-    document.getElementById("anniversaryCountdown").textContent =
-      "İyi ki 6. ayımız! ❤️";
-  } else {
-    document.getElementById("anniversaryCountdown").textContent =
-      countdown(anniversary) + " gün";
+  for (let i = 0; i < rows; i++) {
+    for (let j = 0; j < cols; j++) {
+      const a = i * (cols + 1) + j;
+      const b = a + cols + 1;
+
+      indices.push(a, b, a + 1);
+      indices.push(b, b + 1, a + 1);
+    }
+  }
+
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute(
+    'position',
+    new THREE.Float32BufferAttribute(vertices, 3)
+  );
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+
+  parent.add(new THREE.Mesh(geometry, green));
+}
+
+// Lilyum çiçeği
+function flower(x, y, z, scale, direction) {
+  const group = new THREE.Group();
+  group.position.set(x, y, z);
+  group.rotation.z = direction;
+  group.scale.setScalar(scale);
+
+  plant.add(group);
+
+  // Altı ayrı pembe taç yaprağı
+  for (let i = 0; i < 6; i++) {
+    petal(
+      group,
+      i * Math.PI / 3,
+      i % 2 === 0 ? 1.0 : 0.86,
+      i % 2 === 0 ? 0.34 : 0.29,
+      i % 2 === 0 ? pink : lightPink
+    );
+  }
+
+  // Çiçek merkezi
+  const center = new THREE.Mesh(
+    new THREE.SphereGeometry(0.105, 16, 16),
+    gold
+  );
+  center.position.y = 0.12;
+  group.add(center);
+
+  // Polenli erkek organlar
+  for (let i = 0; i < 6; i++) {
+    const a = i * Math.PI / 3;
+
+    const start = new THREE.Vector3(0, 0.12, 0);
+    const end = new THREE.Vector3(
+      Math.cos(a) * 0.48,
+      0.37,
+      Math.sin(a) * 0.48
+    );
+
+    tube([start, end], 0.018, gold, group);
+
+    const tip = new THREE.Mesh(
+      new THREE.SphereGeometry(0.045, 10, 10),
+      gold
+    );
+    tip.position.copy(end);
+    group.add(tip);
   }
 }
 
-function openLetter() {
-  const letter = document.getElementById("letter");
-  letter.style.display =
-    letter.style.display === "block" ? "none" : "block";
+// Tomurcuk
+function bud(x, y, z, angle) {
+  const group = new THREE.Group();
+  group.position.set(x, y, z);
+  group.rotation.z = angle;
+  plant.add(group);
+
+  const budMesh = new THREE.Mesh(
+    new THREE.SphereGeometry(0.16, 16, 20),
+    pink
+  );
+  budMesh.scale.set(0.65, 1.7, 0.65);
+  group.add(budMesh);
+
+  tube([
+    new THREE.Vector3(0, -0.3, 0),
+    new THREE.Vector3(0, -0.1, 0)
+  ], 0.035, green, group);
 }
 
-function createHeart() {
-  const heart = document.createElement("div");
-  heart.className = "floating";
-  heart.textContent = ["❤️","💗","💕","💖","🌸"][
-    Math.floor(Math.random() * 5)
-  ];
-  heart.style.left = Math.random() * 100 + "vw";
-  heart.style.fontSize = (15 + Math.random() * 20) + "px";
-  document.body.appendChild(heart);
-  setTimeout(() => heart.remove(), 8000);
+// Ana gövde
+tube([
+  new THREE.Vector3(0, -1.4, 0),
+  new THREE.Vector3(0.12, -0.5, 0),
+  new THREE.Vector3(-0.04, 0.5, 0),
+  new THREE.Vector3(0.12, 1.5, 0),
+  new THREE.Vector3(0, 2.65, 0)
+], 0.045, green, plant);
+
+// Ana çiçek
+flower(0, 2.65, 0, 0.9, 0);
+
+// Yan dallar
+tube([
+  new THREE.Vector3(0, 0.8, 0),
+  new THREE.Vector3(-0.35, 1.15, 0),
+  new THREE.Vector3(-0.85, 1.45, 0),
+  new THREE.Vector3(-1.15, 1.8, 0)
+], 0.035, green, plant);
+
+tube([
+  new THREE.Vector3(0.04, 1.35, 0),
+  new THREE.Vector3(0.35, 1.55, 0),
+  new THREE.Vector3(0.85, 1.75, 0),
+  new THREE.Vector3(1.15, 2.0, 0)
+], 0.035, green, plant);
+
+// İki yan lilyum
+flower(-1.15, 1.8, 0, 0.65, -0.18);
+flower(1.15, 2.0, 0, 0.65, 0.18);
+
+// Tomurcuk dalları
+tube([
+  new THREE.Vector3(-0.45, 0.9, 0),
+  new THREE.Vector3(-0.85, 1.1, 0),
+  new THREE.Vector3(-1.35, 1.2, 0)
+], 0.025, green, plant);
+
+bud(-1.35, 1.2, 0, -0.2);
+
+// Yaprak dalları
+leaf(plant, 2.5, 1.05, 0.23);
+const leaf2 = new THREE.Group();
+leaf2.position.set(0.05, 0.15, 0);
+plant.add(leaf2);
+leaf(leaf2, -0.55, 1.15, 0.25);
+
+const leaf3 = new THREE.Group();
+leaf3.position.set(0.05, 0.8, 0);
+plant.add(leaf3);
+leaf(leaf3, 2.8, 0.85, 0.19);
+
+const leaf4 = new THREE.Group();
+leaf4.position.set(0, 1.45, 0);
+plant.add(leaf4);
+leaf(leaf4, -0.6, 0.8, 0.18);
+
+// Bitkiyi ortala
+plant.position.y = -0.6;
+
+// Animasyon
+const clock = new THREE.Clock();
+
+function animate() {
+  const t = clock.getElapsedTime();
+
+  plant.rotation.y = Math.sin(t * 0.35) * 0.18;
+  plant.rotation.z = Math.sin(t * 0.65) * 0.025;
+
+  renderer.render(scene, camera);
+  requestAnimationFrame(animate);
 }
 
-update();
-setInterval(update, 60000);
-setInterval(createHeart, 650);
+animate();
+
+// Ekran boyutu
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+});
 </script>
 
 </body>
